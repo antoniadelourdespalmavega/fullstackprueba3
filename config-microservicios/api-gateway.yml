@@ -1,0 +1,91 @@
+server:
+  port: 8089
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: citas
+              uri: lb://cita-service
+              predicates:
+                - Path=/api/v1/citas/**, /v3/api-docs/citas
+              filters:
+                - RewritePath=/v3/api-docs/citas, /v3/api-docs
+
+            - id: doctores
+              uri: lb://doctor-service
+              predicates:
+                - Path=/api/v1/doctores/**, /v3/api-docs/doctores
+              filters:
+                - RewritePath=/v3/api-docs/doctores, /v3/api-docs
+
+            - id: especialidades
+              uri: lb://especialidad-service
+              predicates:
+                - Path=/api/v1/especialidades/**, /v3/api-docs/especialidades
+              filters:
+                - RewritePath=/v3/api-docs/especialidades, /v3/api-docs
+
+            - id: facturaciones
+              uri: lb://facturacion-service
+              predicates:
+                - Path=/api/v1/facturaciones/**, /v3/api-docs/facturaciones
+              filters:
+                - RewritePath=/v3/api-docs/facturaciones, /v3/api-docs
+
+            - id: historiales
+              uri: lb://historial-service
+              predicates:
+                - Path=/api/v1/historiales/**, /v3/api-docs/historiales
+              filters:
+                - RewritePath=/v3/api-docs/historiales, /v3/api-docs
+
+            - id: horarios
+              uri: lb://horario-service
+              predicates:
+                - Path=/api/v1/horarios/**, /v3/api-docs/horarios
+              filters:
+                - RewritePath=/v3/api-docs/horarios, /v3/api-docs
+
+            - id: pacientes
+              uri: lb://paciente-service
+              predicates:
+                - Path=/api/v1/pacientes/**, /v3/api-docs/pacientes
+              filters:
+                - RewritePath=/v3/api-docs/pacientes, /v3/api-docs
+
+            - id: recetas
+              uri: lb://receta-service
+              predicates:
+                - Path=/api/v1/recetas/**, /v3/api-docs/recetas
+              filters:
+                - RewritePath=/v3/api-docs/recetas, /v3/api-docs
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: Citas
+        url: /v3/api-docs/citas
+      - name: Doctores
+        url: /v3/api-docs/doctores
+      - name: Especialidades
+        url: /v3/api-docs/especialidades
+      - name: Facturaciones
+        url: /v3/api-docs/facturaciones
+      - name: Historiales
+        url: /v3/api-docs/historiales
+      - name: Horarios
+        url: /v3/api-docs/horarios
+      - name: Pacientes
+        url: /v3/api-docs/pacientes
+      - name: Recetas
+        url: /v3/api-docs/recetas

@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: horario-service
+  config:
+    import: ${SPRING_CONFIG_IMPORT:optional:configserver:http://localhost:8888/}
+
+    cloud:
+      config:
+        enabled: false
+
+eureka:
+  client:
+    enabled: false
